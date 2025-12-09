@@ -1,0 +1,32 @@
+<!-- Sidebar -->
+    <div id="sidebar" class="position-fixed top-0 start-0 h-100 bg-dark text-white shadow">
+
+      <!-- Nút ☰ để đóng sidebar -->
+      <button id="sidebarCloseBtn" class="btn btn-outline-light border-0 px-2">
+        <i class="fas fa-bars"></i>
+      </button>
+
+
+      <!-- Danh mục Quản trị -->
+        <ul class="list-unstyled px-3">
+          <li><a href="/admin" class="text-white d-block py-2">🏠 Home</a></li>
+          <li><a href="/admin/users" class="text-white d-block py-2">👥 User Management</a></li>
+          <li><a href="/admin/movies" class="text-white d-block py-2">🎬 Movie Management</a></li>
+          <li><a href="/admin/reviews" class="text-white d-block py-2">📝 Review Management</a></li>
+          <li><a href="/admin/favorites" class="text-white d-block py-2">❤️ Favorite Movies</a></li>
+          <li><a href="/admin/statistics" class="text-white d-block py-2">📈 Statistics</a></li>
+          <li><a href="/admin/packages" class="text-white d-block py-2">📦 Packages Management</a></li>
+          <li><a href="/admin/bank_accounts" class="text-white d-block py-2">💳 Bank Accounts</a></li>
+          <li><a href="/admin/recommendation-settings" class="text-white d-block py-2">⚙️ Settings</a></li>
+        </ul>
+
+        <!-- User info at bottom -->
+
+        <!-- User info at bottom -->
+        <div class="mt-auto px-3 py-2 border-top d-flex align-items-center text-white small">
+          <i class="bi bi-person-circle me-2" style="font-size: 1.2rem;"></i>
+          <a id="usernameDisplay" class="text-white text-decoration-none" href="#">...</a>
+        </div>
+    </div>
+
+ {% include 'includes/get_info_user.html' %}

@@ -1,0 +1,49 @@
+version: "3.1"
+
+stories:
+- story: greet and recommend
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_movie_recommendation
+  - action: action_recommend_movies
+
+- story: search movie
+  steps:
+  - intent: search_movie
+  - action: action_search_movie
+
+- story: ask by genre
+  steps:
+  - intent: ask_movie_by_genre
+  - action: action_get_movies_by_genre
+
+- story: popular movies
+  steps:
+  - intent: ask_popular_movies
+  - action: action_get_popular_movies
+
+- story: new movies
+  steps:
+  - intent: ask_new_movies
+  - action: action_get_new_movies
+
+- story: bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- story: help request
+  steps:
+  - intent: help
+  - action: utter_help
+
+- story: out of scope
+  steps:
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+
+- story: fallback story
+  steps:
+  - intent: nlu_fallback
+  - action: action_fallback_with_learning

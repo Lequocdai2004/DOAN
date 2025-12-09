@@ -1,0 +1,862 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('https://singh-cp.github.io/netflix-landingpage/images/netflix-background-image.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    min-height: 100vh;
+
+}
+
+
+.movie-list{
+    width: 80%;
+    margin-top: 50px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống hàng khi không đủ không gian */
+    gap: 15px; /* Khoảng cách giữa các phim */
+    justify-content: center; /* Căn giữa danh sách phim */
+}
+/* Căn chỉnh layout chính */
+.container {
+    width: 80%;
+    margin: 0 auto; /* Căn giữa theo chiều ngang */
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+
+}
+
+
+h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #FF0000; /* Màu đỏ tươi */
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.3); /* Đổ bóng nhẹ */
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+h1:hover {
+    transform: scale(1.05);
+    text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.5); /* Hiệu ứng sáng hơn khi hover */
+}
+
+
+h2 {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: red;
+    margin-bottom: 20px;
+}
+
+input[type="text"], input[type="password"] {
+            padding: 8px;
+            width: 100px;
+            margin-bottom: 5px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: none;
+            height: 8px;
+}
+
+.login-section {
+    position: absolute;
+    top: 5px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 5px;
+    border-radius: 20px;
+    text-align: center;
+    display: block;
+}
+
+
+
+#logout-form {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+#logout-button {
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    font-weight:bold;
+}
+
+#logout-button:hover {
+    background-color: grey;
+}
+
+button {
+    background-color: white;
+    color: black;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: grey;
+}
+
+.recommendations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+.recommendation-item {
+    width: 18%;
+    max-width: 180px;
+    background: #1f1f1f;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.recommendation-item:hover {
+    transform: scale(1.02); /* Phóng to nhẹ 8% */
+    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.2); /* Đổ bóng */
+}
+
+img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.movie-title {
+    font-weight: bold;
+    margin-top: 10px;
+    color: red;
+    font-size: 18px;
+}
+.card-title {
+    font-weight: bold;
+    margin-top: 10px;
+    color: red;
+    font-size: 18px;
+}
+.hidden {
+    display: none !important;
+}
+
+/* Form đánh giá phim rating.html */
+#ratingForm {
+    width: 100%; /* Kéo dài nền form đụng hai mép màn hình */
+    max-width: none; /* Bỏ giới hạn chiều rộng */
+    padding: 40px 20px;
+    background: rgba(0, 0, 0, 0.8); /* Nền tối hơn để nổi bật */
+    text-align: center;
+    margin: 10px 0; /* Khoảng cách giữa form và các phần khác */
+
+}
+
+
+#ratingForm input,
+#ratingForm textarea {
+    width: 30%;
+    padding: 10px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    resize: none;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#ratingForm textarea {
+    height: 30px;
+}
+
+#ratingForm button {
+    background-color: white;
+    color: black;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 20px; /* Tạo khoảng cách với ô nhập */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#ratingForm button:hover {
+    background-color: grey;
+    transform: scale(1.05);
+}
+
+/* Form đánh giá phim index.html */
+#ratingForms {
+    width: 92%;
+    max-width: 600px; /* Giữ form có kích thước hợp lý */
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+
+}
+
+#ratingForms input,
+#ratingForms textarea {
+    width: 70%;
+    padding: 12px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    resize: none;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#ratingForms textarea {
+    height: 20px;
+}
+
+#ratingForms button {
+    background-color: white;
+    color: black;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-top: 20px; /* Tạo khoảng cách với ô nhập */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#ratingForms button:hover {
+    background-color: grey;
+    transform: scale(1.05);
+}
+
+/* Danh sách phim gợi ý */
+#recommendations {
+    display: flex; /* Hiển thị theo hàng ngang */
+    flex-wrap: wrap; /* Xuống hàng khi không đủ chỗ */
+    justify-content: center; /* Căn giữa nội dung */
+    gap: 20px; /* Khoảng cách giữa các phim */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+#recommendations h2 {
+    font-weight: bold;
+}
+
+.movie-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.movie-card {
+    width: 180px; /* Kích thước cố định cho mỗi phim */
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    color: red;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: scale(1.02); /* Phóng to nhẹ 8% */
+    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.2); /* Đổ bóng */
+}
+
+.movie-poster {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.movie-card h3 {
+    font-size: 16px;
+    margin: 5px 0;
+    color: red;
+}
+
+.movie-card p {
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+/* Popup hiển thị chi tiết phim */
+/* Modal nền mờ */
+.modal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Làm tối nền */
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 10;
+    width: 35%; /* Giảm kích thước modal */
+    max-width: 600px; /* Giới hạn tối đa */
+    height: 80vh; /* 80% chiều cao màn hình */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 30px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Đưa nội dung xuống dưới */
+}
+
+/* Overlay làm mờ background để dễ đọc nội dung */
+.modal-content::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%; /* Chỉ làm mờ phần dưới */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    border-radius: 8px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.modal-content h2{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 10px;
+    color: red;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.6); /* Nền đen mờ 60% */
+    padding: 5px; /* Tạo khoảng cách giữa chữ và nền */
+    border-radius: 5px; /* Bo góc cho đẹp */
+    display: inline-block; /* Không làm full width */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Thêm viền đen mờ */
+}
+.modal-content p {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 10px;
+    background: rgba(0, 0, 0, 0.6); /* Nền đen mờ 60% */
+    padding: 5px; /* Tạo khoảng cách giữa chữ và nền */
+    border-radius: 5px; /* Bo góc cho đẹp */
+    display: inline-block; /* Không làm full width */
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Thêm viền đen mờ */
+}
+
+.modal-content p strong {
+    color: red;
+    font-weight: bold;
+}
+
+.modal-content p span {
+    color: white;
+}
+
+/* Popup hiển thị chi tiết phim bên các phim đánh giá cao rating.html */
+#movie-detail-rating-modal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Làm tối nền */
+    z-index: 1000;
+}
+
+#movie-detail-rating-modal .modal-content {
+    position: relative;
+    z-index: 10;
+    width: 35%; /* Giảm kích thước modal */
+    max-width: 600px; /* Giới hạn tối đa */
+    height: 80vh; /* 80% chiều cao màn hình */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 30px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Đưa nội dung xuống dưới */
+}
+
+#movie-detail-rating-modal .modal-content ::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    border-radius: 8px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.rating-form {
+    width: 92%;
+    max-width: 600px; /* Giữ form có kích thước hợp lý */
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.rating-form input,
+.rating-form textarea {
+    width: 70%;
+    padding: 12px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    resize: none;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rating-form textarea {
+    height: 20px;
+}
+
+.rating-form button {
+    background-color: white;
+    color: black;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-top: 20px; /* Tạo khoảng cách với ô nhập */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rating-form button:hover {
+    background-color: grey;
+    transform: scale(1.05);
+}
+
+
+#movie-detail-rating-modal .content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Nút đóng popup */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    color: red;
+    cursor: pointer;
+    z-index: 3;
+    font-weight: bold;
+}
+
+.close-btn:hover {
+    transform: scale(1.2) rotate(10deg);
+    color: darkred;
+    text-shadow: 2px 2px 8px rgba(255, 0, 0, 0.5);
+}
+
+
+/* Ẩn modal mặc định */
+.hidden {
+    display: none;
+}
+
+
+.rate-btn {
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+    font-weight:bold;
+}
+
+.rate-btn:hover {
+    background-color: #ffcc00;
+    color: white;
+}
+
+/*Các phim đánh giá gần đây*/
+.reviewsContainer {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 10px;
+}
+.review-item {
+    width: 18%;
+    max-width: 180px;
+    background: #1f1f1f;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 0 0 auto;
+}
+
+.review-item:hover {
+    transform: scale(1.02); /* Phóng to nhẹ 8% */
+    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.2); /* Đổ bóng */
+}
+
+.poster {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.review-info h3 {
+    font-weight: bold;
+    margin-top: 10px;
+    color: red;
+
+}
+
+.review-info p {
+    margin: 5px 0 0;
+
+}
+
+/* Thanh cuộn phim đánh giá cao */
+.containers {
+    width: 100%;
+    margin-top: 50px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống hàng khi không đủ không gian */
+    gap: 15px; /* Khoảng cách giữa các phim */
+    justify-content: center; /* Căn giữa danh sách phim */
+}
+
+
+.carousel-container {
+    position: relative;
+    width: 90%; /* Chiều rộng lớn hơn */
+    max-width: 1200px; /* Cho phép mở rộng */
+    margin: auto;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 500%; /* Đảm bảo đủ chiều rộng để chứa nhiều nhóm */
+}
+
+.recommendation-items {
+    flex: 0 0 18%; /* Hiển thị 5 phim mỗi lần, to hơn */
+    max-width: 18%;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+    margin: 0 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #1f1f1f;
+    border-radius: 8px;
+}
+
+.recommendation-items:hover {
+    transform: scale(1.02); /* Phóng to nhẹ 8% */
+    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.2); /* Đổ bóng */
+}
+
+.recommendation-items img {
+    width: 100%; /* Hình ảnh phim chiếm toàn bộ khung */
+    height: 250px; /* Tăng chiều cao ảnh */
+    object-fit: cover; /* Đảm bảo ảnh không bị méo */
+    border-radius: 8px; /* Bo góc ảnh */
+}
+
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 10px;
+    border-radius: 50%;
+}
+
+.carousel-btn.left { left: 10px; }
+.carousel-btn.right { right: 10px; }
+
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.search-section {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin: 0 auto 20px auto;
+    max-width: 600px;
+    width: 100%;
+}
+
+
+.search-section label {
+    color: white;
+    font-size: 14px;
+    margin-right: 5px;
+
+}
+
+.search-section input[type="text"] {
+    padding: 6px 10px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    width: 300px;
+    height: 20px;
+}
+
+#search-results {
+    overflow-x: auto;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    justify-items: center;
+    padding: 30px;
+
+}
+
+.search-card {
+    width: 100%;
+    max-width: 180px;
+    background: #1f1f1f;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+.search-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(255, 255, 255, 0.2);
+}
+
+.search-poster {
+    width: 100%;
+    height: 270px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.search-card h3 {
+    margin: 8px 0 4px;
+    color: red;
+    font-weight:bold;
+}
+
+.search-card p {
+    color: #ccc;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+#genreForm {
+    position: absolute;
+    top: 160px;
+    left: 70px;
+    padding: 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+#genreForm:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-2px);
+}
+
+#genreSelect {
+    width: 160px;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    outline: none;
+    background-color: white;
+    color: #333;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+#genreSelect:hover {
+    background-color: #f0f0f0;
+}
+
+#genreSelect:focus option#placeholderOption {
+    display: none;
+}
+
+#genreSelect option:hover {
+    background-color: red;
+    color: white;
+}
+
+.search-carousel-container {
+    display: flex; /* Đảm bảo các bộ phim nằm ngang */
+    justify-content: flex-start; /* Căn chỉnh các phần tử về phía bên trái */
+    gap: 20px; /* Khoảng cách giữa các bộ phim */
+    margin-top: 20px;
+    position: relative;
+    overflow-x: hidden; /* Ẩn thanh cuộn ngang */
+    width: 100%; /* Đảm bảo chiều rộng đầy đủ */
+}
+
+.search-carousel-btn {
+    position: absolute;
+    top: 65%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 10px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.search-carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+}
+
+.search-carousel-btn.prev {
+    left: 220px;
+}
+
+.search-carousel-btn.next {
+    right: 180px;
+}
+
+.search-carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.search-carousel-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+

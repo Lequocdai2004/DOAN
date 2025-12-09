@@ -1,0 +1,187 @@
+    <!-- Sidebar -->
+    <div id="sidebar" class="position-fixed top-0 start-0 h-100 bg-dark text-white shadow"
+         style="width: 240px; transform: translateX(-100%); transition: transform 0.3s ease; z-index: 1040;">
+
+      <!-- Nút ☰ để đóng sidebar -->
+      <button id="sidebarCloseBtn" class="btn btn-outline-light border-0 px-2">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Danh mục -->
+      <ul class="list-unstyled px-3">
+        <li><a href="/" class="text-white d-block py-2">🏠 Home</a></li>
+        <li><a href="/#trendingContainer" class="text-white d-block py-2">🔥 Trending Now</a></li>
+        <li><a href="/#reviewsContainer" class="text-white d-block py-2">📝 Recent Reviews</a></li>
+        <li><a href="/favorites" class="text-white d-block py-2">❤️ Favorite Movies</a></li>
+        <li><a href="/#ratingForm" class="text-white d-block py-2">⭐ Rate a Movie</a></li>
+        <li><a href="/watch_history" class="text-white d-block py-2">📽️ Watch History</a></li>
+
+        <!-- Dropdown toggle -->
+          <li>
+            <a href="#" onclick="toggleDropdown(event)" class="text-white d-block py-2">📂 Classify <i class="fa fa-chevron-down"></i></a>
+            <ul class="dropdown-content list-unstyled" id="dropdownMenu">
+              <li class="dropdown-item position-relative">
+                   <a href="#" class="text-white d-block py-1">📅 Release Date</a>
+                   <div class="subform">
+                      <div class="selectable" data-value="2020s">📅 2020s</div>
+                      <div class="selectable" data-value="2010s">📅 2010s</div>
+                      <div class="selectable" data-value="2000s">📅 2000s</div>
+                      <div class="selectable" data-value="Before 2000">📅 Before 2000</div>
+                      <input type="hidden" name="release" id="release-input">
+                    </div>
+
+              </li>
+              <li class="dropdown-item position-relative">
+                <a href="#" class="text-white d-block py-1">⏱ Runtime</a>
+                <div class="subform">
+                  <div class="selectable" data-value="Under 90 mins">⏱ Under 90 mins</div>
+                  <div class="selectable" data-value="90–120 mins">⏱ 90–120 mins</div>
+                  <div class="selectable" data-value="Over 120 mins">⏱ Over 120 mins</div>
+                  <!-- Input ẩn để lưu danh sách lựa chọn -->
+                  <input type="hidden" name="duration" id="duration-input">
+                </div>
+
+              </li>
+              <li class="dropdown-item position-relative">
+                <a href="#" class="text-white d-block py-1">🏢 Production Companies</a>
+                  <div class="subform">
+                      <div class="selectable" data-value="Lucasfilm">
+                        <img src="/static/images/csm_lucasfilm_8ff5998413.jpg" class="studio-icon" alt="Lucasfilm logo">
+                        Lucasfilm
+                      </div>
+                      <div class="selectable" data-value="DC Comics">
+                        <img src="/static/images/DC-Comics-Logo-2005.png" class="studio-icon" alt="DC Comics logo">
+                        DC Comics
+                      </div>
+                      <div class="selectable" data-value="Walt Disney Pictures">
+                        <img src="/static/images/dft69bd-7ba4b671-fab3-43d4-82ac-edd9bb075bbf.png" class="studio-icon" alt="Disney logo">
+                        Walt Disney Pictures
+                      </div>
+                      <div class="selectable" data-value="Paramount Pictures">
+                        <img src="/static/images/paramount_pictures_2022_logo__paramount_dvd_style__by_smashupmashups_dfvhznr-pre.png" class="studio-icon" alt="Paramount logo">
+                        Paramount Pictures
+                      </div>
+                      <div class="selectable" data-value="Columbia Pictures">
+                        <img src="/static/images/columbia-pictures-symbol.jpg" class="studio-icon" alt="Columbia logo">
+                        Columbia Pictures
+                      </div>
+                      <div class="selectable" data-value="Constantin Film">
+                        <img src="/static/images/B_0521_Constantin_Film_Logo.jpg" class="studio-icon" alt="Constantin logo">
+                        Constantin Film
+                      </div>
+                      <div class="selectable" data-value="Ingenious Film Partners">
+                        <img src="/static/images/ingenious_media.jpg" class="studio-icon" alt="Ingenious logo">
+                        Ingenious Film Partners
+                      </div>
+                      <div class="selectable" data-value="Villealfa Filmproduction Oy">
+                        <img src="/static/images/519e275c92602a3572e642c98591f072bd0d4c701c6f2b777731cdff5e918142.jpg" class="studio-icon" alt="Villealfa logo">
+                        Villealfa Filmproduction Oy
+                      </div>
+
+                      <input type="hidden" name="studio" id="studio-input">
+                  </div>
+
+              </li>
+              <li class="dropdown-item position-relative">
+                <a href="#" class="text-white d-block py-1">🌍 Production Countries</a>
+                <div class="subform">
+                    <div class="selectable" data-value="Vietnam">
+                      <span class="flag-icon flag-icon-vn me-2"></span> Vietnam
+                    </div>
+                    <div class="selectable" data-value="Finland">
+                      <span class="flag-icon flag-icon-fi me-2"></span> Finland
+                    </div>
+                    <div class="selectable" data-value="France">
+                      <span class="flag-icon flag-icon-fr me-2"></span> France
+                    </div>
+                    <div class="selectable" data-value="Japan">
+                      <span class="flag-icon flag-icon-jp me-2"></span> Japan
+                    </div>
+                    <div class="selectable" data-value="Germany">
+                      <span class="flag-icon flag-icon-de me-2"></span> Germany
+                    </div>
+                    <div class="selectable" data-value="China">
+                      <span class="flag-icon flag-icon-cn me-2"></span> China
+                    </div>
+                    <div class="selectable" data-value="Austria">
+                      <span class="flag-icon flag-icon-at me-2"></span> Austria
+                    </div>
+                    <div class="selectable" data-value="United Kingdom">
+                      <span class="flag-icon flag-icon-gb me-2"></span> United Kingdom
+                    </div>
+                    <div class="selectable" data-value="United States of America">
+                      <span class="flag-icon flag-icon-us me-2"></span> United States of America
+                    </div>
+                    <div class="selectable" data-value="Venezuela">
+                      <span class="flag-icon flag-icon-ve me-2"></span> Venezuela
+                    </div>
+                    <div class="selectable" data-value="Hong Kong">
+                      <span class="flag-icon flag-icon-hk me-2"></span> Hong Kong
+                    </div>
+
+
+                  <input type="hidden" name="country" id="country-input">
+                </div>
+
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- User info at bottom -->
+        <div class="mt-auto px-3 py-2 border-top d-flex align-items-center text-white small">
+          <i class="bi bi-person-circle me-2" style="font-size: 1.2rem;"></i>
+          <a id="usernameDisplay" class="text-white text-decoration-none" href="#">...</a>
+        </div>
+    </div>
+
+    {% include 'includes/get_info_user.html' %}
+
+    <!-- Hero Section -->
+    <div class="hero-box text-center text-white bg-dark mx-auto">
+        <!-- Main Content -->
+        <div class="main-content container">
+            <h1 class="fw-bold display-4" data-i18n="main-content">Unlimited movies, TV<br>shows, and more</h1>
+            <h4 class="my-3" data-i18n="startnow">Start now!</h4>
+            <p class="mb-4" data-i18n="Ready to review?">Ready to review? </p>
+
+                 <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="input-group input-group-lg position-relative">
+                            <input class="form-control rounded-start-pill" type="text" data-i18n-placeholder="search_placeholder" placeholder="Enter your movies title or overview to search." id="searchForm" required>
+                            <button class="btn btn-danger rounded-end-pill" type="button" id="searchButton">
+                                <i class="fas fa-search"></i>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <ul id="autocompleteList" class="list-group position-absolute w-100 mt-1 z-3 d-none"></ul>
+
+
+
+
+    <!-- Kết quả tìm kiếm -->
+    <div class="container mt-5 position-relative" id="searchSection" style="display: none;">
+      <h3 class="text-white fw-bold mb-4" data-i18n="SearchResults">Search Results</h3>
+
+      <!-- Nút trái -->
+      <button id="searchScrollLeft" class="scroll-btn left-btn d-none">&#10094;</button>
+
+      <!-- Nút phải -->
+      <button id="searchScrollRight" class="scroll-btn right-btn d-none">&#10095;</button>
+
+      <div id="searchLoading" class="text-center my-3 d-none">
+          <div class="spinner-border text-danger mb-2" style="width: 4rem; height: 4rem;" role="status"></div>
+      </div>
+
+      <div id="searchResultsContainer" class="d-flex gap-5 overflow-hidden position-relative">
+        <!-- Poster sẽ được thêm bằng JS -->
+      </div>
+
+      <!-- Hiệu ứng mờ bên phải -->
+      <div class="fade-right d-none" id="searchFadeRight"></div>
+    </div>

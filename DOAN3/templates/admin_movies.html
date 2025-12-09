@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Management</title>
+
+  <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='admin_movies.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <style>
+    table.table td:last-child {
+      padding-left: 8rem !important;
+    }
+  </style>
+
+
+</head>
+<body class="admin-page">
+  <!-- Navbar -->
+  <div class="top-nav d-flex justify-content-between align-items-center">
+
+      <!-- Bên trái: Nút ☰ + Tiêu đề -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Nút ☰ -->
+        <button id="sidebarOpenBtn" class="btn btn-outline-light border-0 px-2">
+          <i class="fas fa-bars fs-4"></i>
+        </button>
+
+        <!-- Tiêu đề -->
+        <div class="netflix-logo fw-bold" data-i18n="movie_system">MOVIE SYSTEM</div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button id="languageToggle" class="btn btn-outline-light rounded-pill dropdown-toggle bg-transparent border-white fw-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            🌐 English
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item lang-option" data-lang="en">English</a></li>
+            <li><a class="dropdown-item lang-option" data-lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </div>
+
+        {% if session.get("username") %}
+
+
+          <!-- Nút Đăng xuất -->
+          <form id="logoutForm" action="/logout" method="POST">
+            <button type="submit" class="btn btn-danger rounded-pill fw-bold" data-i18n="logout">Log Out</button>
+          </form>
+        {% else %}
+          <!-- Nút Đăng nhập -->
+          <a href="{{ url_for('login_page') }}" id="loginBtn" class="btn btn-light rounded-pill fw-bold" data-i18n="sign_in">Sign In</a>
+        {% endif %}
+
+      </div>
+    </div>
+
+  {% include 'includes/sidebar_admin.html' %}
+
+   <!-- Modal Logout -->
+  {% include 'includes/modal_logout.html' %}
+
+
+  <!-- Hero Section -->
+  <div class="hero-box-admin text-center text-white bg-dark mx-auto py-5">
+    <div class="main-content container">
+      <h1 class="fw-bold display-4">🎬 Movie Management</h1>
+      <p class="mb-4">Manage movies and system settings.</p>
+
+      <!-- Bọc form trong col-md-6 để không quá dài -->
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <form id="adminSearchForm" method="GET" action="{{ url_for('admin_movies') }}" class="mb-3 d-flex gap-2">
+            <input type="text" name="search" class="form-control rounded-start-pill"
+                   placeholder="Enter the movie title to search..." value="{{ search }}">
+            <button type="submit" class="btn btn-danger rounded-end-pill">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+ <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="text-white mb-0">Movie Management</h3>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-danger py-2 fw-bold rounded-pill" data-bs-toggle="modal" data-bs-target="#addMovieModal">
+          <i class="bi bi-plus-lg me-1"></i> Add
+        </button>
+
+        <button class="btn btn-danger py-2 fw-bold rounded-pill" onclick="openBulkDeleteMoviesModal()">
+          🗑️
+        </button>
+      </div>
+    </div>
+
+    <table class="table table-dark text-center table-hover mt-4 rounded-4 overflow-hidden" style="width: 100%; table-layout: auto;">
+
+        <thead>
+          <tr>
+            <th style="width:40px;">
+              <input type="checkbox" id="selectAllMovies">
+            </th>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Genres</th>
+            <th>Overview</th>
+            <th>Release Date</th>
+            <th>Runtime (min)</th>
+            <th>Production Companies</th>
+            <th>Production Countries</th>
+            <th>Poster</th>
+            <th>Video</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for movie in movies %}
+          <tr>
+            <td>
+              <input type="checkbox" class="movie-checkbox" value="{{ movie.movieId }}">
+            </td>
+            <td>{{ movie.movieId }}</td>
+            <td id="movie-title-{{ movie.movieId }}" class="text-start" style="max-width: 150px;">{{ movie.title }}</td>
+            <td id="movie-genres-{{ movie.movieId }}" class="text-start" style="max-width: 150px;">{{ movie.genres }}</td>
+            <td class="text-start" style="max-width: 150px;">{{ movie.overview or '—' }}</td>
+            <td>{{ movie.release_date or '—' }}</td>
+            <td>{{ movie.runtime or '—' }}</td>
+            <td class="text-start" style="max-width: 150px;">{{ movie.production_companies or '—' }}</td>
+            <td class="text-start" style="max-width: 150px;">{{ movie.production_countries or '—' }}</td>
+
+            <td id="movie-poster-{{ movie.movieId }}" class="text-start" style="max-width: 100px;">
+              {{ movie.poster_update or movie.poster }}
+            </td>
+            <td class="text-start" style="max-width: 100px;">{{ movie.video_url or '—' }}</td>
+
+
+            <td style="width: 150px; padding-left: 10px !important;">
+              <div class="d-flex gap-2 justify-content-start align-items-center">
+                 <button class="btn btn-sm btn-warning"
+                    onclick='openEditMovieModal(
+                      {{ movie.movieId }},
+                      {{ movie.title|tojson }},
+                      {{ movie.genres|tojson }},
+                      {{ (movie.poster_update or movie.poster)|tojson }},
+                      {{ movie.overview|tojson }},
+                      {{ movie.release_date|tojson }},
+                      {{ movie.runtime|tojson }},
+                      {{ movie.production_companies|tojson }},
+                      {{ movie.production_countries|tojson }},
+                      {{ movie.video_url|tojson }}
+                    )'>
+                    ✏️
+                 </button>
+
+                <button class="btn btn-sm btn-danger" onclick="openDeleteMovieModal({{ movie.movieId }})">🗑️</button>
+
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+    </table>
+
+   {% if no_results %}
+      <div class="alert alert-warning text-center mt-3">
+        Không tìm thấy phim nào phù hợp.
+      </div>
+    {% endif %}
+
+ </div>
+
+
+<div class="modal fade" id="renameModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content text-white" style="background-color: black">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color: red;font-weight: bold ">Edit movie information </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="renameMovieId">
+        <input type="text" id="newMovieTitle" class="form-control my-2" placeholder="Title">
+        <input type="text" id="newMovieGenres" class="form-control my-2" placeholder="Genres">
+
+        <label class="form-label">Poster</label>
+        <input type="file" id="newMoviePosterFile" class="form-control my-2" accept="image/*">
+        <textarea id="newMovieOverview" class="form-control my-2" rows="1" placeholder="Overview"></textarea>
+        <input type="date" id="newMovieReleaseDate" class="form-control my-2" placeholder="Release date">
+        <input type="number" id="newMovieRuntime" class="form-control my-2" placeholder="Runtime (minutes)">
+        <input type="text" id="newMovieCompanies" class="form-control my-2" placeholder="Production companies">
+        <input type="text" id="newMovieCountries" class="form-control my-2" placeholder="Production countries">
+
+        <label class="form-label">Video</label>
+        <input type="file" id="newMovieVideoFile" class="form-control my-2" accept="video/*">
+
+        <div id="renameMovieMsg" class="mt-2 text-warning"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-light rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn rounded-pill fw-bold" style="background-color: red; font-weight: bold" onclick="saveMovieChanges()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="addMovieModal" tabindex="-1" aria-labelledby="addMovieModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content text-white" style="background-color: black">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color: red; font-weight: bold">Add new movie</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addMovieForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-control" id="addTitle" placeholder="Title" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Genres</label>
+              <input type="text" class="form-control" id="addGenres" placeholder="Genres" required>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Overview</label>
+              <textarea class="form-control" id="addOverview" rows="2" placeholder="Overview"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Release date</label>
+              <input type="date" class="form-control" id="addReleaseDate">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Runtime (minutes)</label>
+              <input type="number" class="form-control" id="addRuntime" placeholder="Runtime (minutes)">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Production Companies</label>
+              <input type="text" class="form-control" id="addProductionCompanies" placeholder="Production companies">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Production Countries</label>
+              <input type="text" class="form-control" id="addProductionCountries" placeholder="Production countries">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Poster</label>
+              <input type="file" id="addPosterFile" name="poster_file" class="form-control" accept="image/*">
+            </div>
+            <div class="col-md-6">
+            <label class="form-label">Video File</label>
+            <input type="file" class="form-control" id="addVideoFile" name="video_file" accept="video/*">
+          </div>
+
+          </div>
+          <div id="addMovieMsg" class="mt-3 text-warning"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-light rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger rounded-pill fw-bold" onclick="submitNewMovie()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bulk Delete Movies Modal -->
+<div class="modal fade" id="deleteMovieModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-white border border-secondary rounded-4" style="background-color: black">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" style="color: red; font-weight: bold">Confirm movie removal</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="fs-5">Are you sure you want to delete the selected movies?</p>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-light rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+        <button id="confirmDeleteMovie" class="btn btn-danger rounded-pill fw-bold">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  <!-- Footer -->
+  {% include 'includes/footer.html' %}
+</body>
+</html>

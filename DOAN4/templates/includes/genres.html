@@ -1,0 +1,154 @@
+<div class="container mt-5">
+  <h3 class="text-white fw-bold mb-4" data-i18n="explore_genres">Explore Genres</h3>
+
+  <div id="genreRow" class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+
+    <!-- Các thể loại chính -->
+    <div class="col">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Action"
+              data-i18n="Action"
+              onclick="searchByGenre(this)">
+        🎬 Action
+      </button>
+    </div>
+
+    <div class="col">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Animation"
+              data-i18n="Animation"
+              onclick="searchByGenre(this)">
+        🐭 Animation
+      </button>
+    </div>
+
+    <div class="col">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Adventure"
+              data-i18n="Adventure"
+              onclick="searchByGenre(this)">
+        🗺️ Adventure
+      </button>
+    </div>
+
+    <div class="col">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Crime"
+              data-i18n="Crime"
+              onclick="searchByGenre(this)">
+        🕵️ Crime
+      </button>
+    </div>
+
+    <div class="col">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Comedy"
+              data-i18n="Comedy"
+              onclick="searchByGenre(this)">
+        😂 Comedy
+      </button>
+    </div>
+
+    <!-- Nút Xem tất cả -->
+    <div id="showMoreCol" class="col">
+      <button id="showAllGenresBtn" class="btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              onclick="toggleGenres()"
+              data-i18n="View All">
+        ➕ Xem tất cả
+      </button>
+    </div>
+
+    <!-- Các thể loại ẩn -->
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Drama"
+              data-i18n="Drama"
+              onclick="searchByGenre(this)">
+        🧠 Drama
+      </button>
+    </div>
+
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Documentary"
+              data-i18n="Documentary"
+              onclick="searchByGenre(this)">
+        🎥 Documentary
+      </button>
+    </div>
+
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Horror"
+              data-i18n="Horror"
+              onclick="searchByGenre(this)">
+        👻 Horror
+      </button>
+    </div>
+
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Music"
+              data-i18n="Music"
+              onclick="searchByGenre(this)">
+        🎵 Music
+      </button>
+    </div>
+
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Mystery"
+              data-i18n="Mystery"
+              onclick="searchByGenre(this)">
+        🔍 Mystery
+      </button>
+    </div>
+
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Romance"
+              data-i18n="Romance"
+              onclick="searchByGenre(this)">
+        ❤️ Romance
+      </button>
+    </div>
+
+    <div class="col genre-item d-none">
+      <button class="genre-btn btn btn-outline-light w-100 py-3 rounded-4 fs-5"
+              data-genre="Sci-Fi"
+              data-i18n="Sci-Fi"
+              onclick="searchByGenre(this)">
+        🚀 Sci-Fi
+      </button>
+    </div>
+
+  </div>
+
+<section id="genreSection" class="d-none mt-5">
+  <h3 id="genreTitle" class="text-white fw-bold mb-4"></h3>
+
+
+  <div class="position-relative">
+    <button id="genreScrollLeft" class="scroll-btn left-btn d-none">
+      &#10094;
+    </button>
+
+    <div id="genreLoading" class="text-center my-3 d-none">
+      <div class="spinner-border text-danger mb-2" style="width: 4rem; height: 4rem;" role="status"></div>
+    </div>
+
+    <div id="genreMovieContainer" class="d-flex gap-5 overflow-auto position-relative"></div>
+    <button id="genreScrollRight" class="scroll-btn right-btn">
+      &#10095;
+    </button>
+
+      <!-- Hiệu ứng mờ bên phải -->
+        <div class="fade-right-genres d-none"></div>
+  </div>
+
+</section>
+
+
+
+
+</div>

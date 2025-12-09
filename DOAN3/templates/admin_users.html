@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Management</title>
+
+  <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='admin_users.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+</head>
+<body class="admin-page">
+  <!-- Navbar -->
+  <div class="top-nav d-flex justify-content-between align-items-center">
+
+      <!-- Bên trái: Nút ☰ + Tiêu đề -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Nút ☰ -->
+        <button id="sidebarOpenBtn" class="btn btn-outline-light border-0 px-2">
+          <i class="fas fa-bars fs-4"></i>
+        </button>
+
+        <!-- Tiêu đề -->
+        <div class="netflix-logo fw-bold" data-i18n="movie_system">MOVIE SYSTEM</div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button id="languageToggle" class="btn btn-outline-light rounded-pill dropdown-toggle bg-transparent border-white fw-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            🌐 English
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item lang-option" data-lang="en">English</a></li>
+            <li><a class="dropdown-item lang-option" data-lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </div>
+
+        {% if session.get("username") %}
+
+          <!-- Nút Đăng xuất -->
+          <form id="logoutForm" action="/logout" method="POST">
+            <button type="submit" class="btn btn-danger rounded-pill fw-bold" data-i18n="logout">Log Out</button>
+          </form>
+        {% else %}
+          <!-- Nút Đăng nhập -->
+          <a href="{{ url_for('login_page') }}" id="loginBtn" class="btn btn-light rounded-pill fw-bold" data-i18n="sign_in">Sign In</a>
+        {% endif %}
+
+      </div>
+    </div>
+
+ {% include 'includes/sidebar_admin.html' %}
+
+  <!-- Modal Logout -->
+  {% include 'includes/modal_logout.html' %}
+
+  <!-- Hero Section -->
+<div class="hero-box-admin text-center text-white bg-dark mx-auto py-5">
+  <div class="main-content container">
+    <h1 class="fw-bold display-4">👥 User Management</h1>
+    <p class="mb-4">Manage users and system settings.</p>
+
+    <!-- Bọc form trong col-md-6 để không quá dài -->
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <form method="GET" action="/admin_search_users" class="mb-3 d-flex gap-2">
+          <input type="text" name="search" class="form-control rounded-start-pill" placeholder="Enter the name of users to search..." value="{{ search_query }}">
+          <button type="submit" class="btn btn-danger rounded-end-pill" id="searchButton">
+            <i class="fas fa-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  <!-- Danh sách người dùng -->
+    <div class="container mt-5">
+      <h3 class="text-white mb-4">User Management</h3>
+
+      <div class="mb-3 d-flex justify-content-end gap-2">
+        <button class="btn btn-danger btn-sm" onclick="openBulkConfirm('delete')">🗑</button>
+        <button class="btn btn-success btn-sm" onclick="openBulkConfirm('lock')">🔒</button>
+        <button class="btn btn-secondary btn-sm" onclick="openBulkConfirm('unlock')">🔓 </button>
+      </div>
+
+      <table class="table table-dark text-center table-hover mt-4 rounded-5 overflow-hidden">
+        <thead>
+          <tr>
+            <th>
+              <input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)">
+            </th>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for user in users %}
+          <tr class="user-row">
+            <td>
+              <input type="checkbox" class="user-checkbox" value="{{ user.userId }}">
+            </td>
+            <td>{{ user.userId }}</td>
+            <td class="username" id="username-{{ user.userId }}">{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td class="role">{{ user.role }}</td>
+
+            <td class="text-center">
+              <button class="btn btn-sm btn-warning"
+                      onclick="openEditForm({{ user.userId }}, '{{ user.username }}', '{{ user.email or '' }}', '{{ user.role }}')">
+                ✏️
+              </button>
+
+              <button class="btn btn-sm btn-danger" onclick="openDeleteUserModal({{ user.userId }})">🗑</button>
+
+              <button class="btn btn-sm {{ 'btn-secondary' if user.is_locked else 'btn-success' }}"
+                      onclick="toggleLock({{ user.userId }}, {{ 'false' if user.is_locked else 'true' }})">
+                {{ '🔓' if user.is_locked else '🔒' }}
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    {% if no_results %}
+      <div class="alert alert-warning text-center mt-3">
+        Không tìm thấy người dùng nào phù hợp.
+      </div>
+    {% endif %}
+
+      <!-- PHÂN TRANG -->
+      <nav aria-label="Pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+          {% if current_page > 1 %}
+            <li class="page-item">
+              <a class="page-link" href="{{ url_for('manage_users', search=search_query, page=current_page - 1) }}">«</a>
+            </li>
+          {% endif %}
+
+          {% set start_page = (current_page - 1) if (current_page - 1) > 1 else 2 %}
+          {% set end_page = (current_page + 1) if (current_page + 1) < total_pages else (total_pages - 1) %}
+
+
+          <!-- Luôn hiển thị trang đầu -->
+          <li class="page-item {% if current_page == 1 %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('manage_users', search=search_query, page=1) }}">1</a>
+          </li>
+
+          <!-- Dấu ... nếu cần -->
+          {% if start_page > 2 %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+
+          <!-- Các trang ở giữa -->
+          {% for page_num in range(start_page, end_page + 1) %}
+            <li class="page-item {% if page_num == current_page %}active{% endif %}">
+              <a class="page-link" href="{{ url_for('manage_users', search=search_query, page=page_num) }}">{{ page_num }}</a>
+            </li>
+          {% endfor %}
+
+          <!-- Dấu ... nếu cần -->
+          {% if end_page < total_pages - 1 %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+
+          <!-- Luôn hiển thị trang cuối -->
+          {% if total_pages > 1 %}
+            <li class="page-item {% if current_page == total_pages %}active{% endif %}">
+              <a class="page-link" href="{{ url_for('manage_users', search=search_query, page=total_pages) }}">{{ total_pages }}</a>
+            </li>
+          {% endif %}
+
+
+          {% if current_page < total_pages %}
+            <li class="page-item">
+              <a class="page-link" href="{{ url_for('manage_users', search=search_query, page=current_page + 1) }}">»</a>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>
+  </div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color: red; font-weight: bold">Edit User Info</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="editForm">
+          <input type="hidden" id="editUserId">
+
+          <!-- Radio lựa chọn -->
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="editType" id="editUsernameRadio" value="username" checked>
+            <label class="form-check-label" for="editUsernameRadio">Username</label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="radio" name="editType" id="editEmailRadio" value="email">
+            <label class="form-check-label" for="editEmailRadio">Email</label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="radio" name="editType" id="editRoleRadio" value="role">
+            <label class="form-check-label" for="editRoleRadio">Role</label>
+          </div>
+
+          <!-- Input Username -->
+          <div class="mb-3" id="usernameField">
+            <label class="form-label">New Username</label>
+            <input type="text" class="form-control" id="newUsername">
+          </div>
+
+          <!-- Input Email -->
+          <div class="mb-3 d-none" id="emailField">
+            <label class="form-label">New Email</label>
+            <input type="email" class="form-control" id="newEmail">
+          </div>
+
+          <!-- Input chọn role -->
+          <div class="mb-3 d-none" id="roleField">
+            <label class="form-label">New Role</label>
+            <select class="form-select" id="newRole">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <div id="editResult" class="text-center"></div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn w-100" onclick="submitEdit()" style="background-color: red; font-weight: bold">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirm Delete User -->
+<div class="modal fade" id="deleteUserConfirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-white border border-secondary rounded-4" style="background-color: black">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" style="color: red; font-weight: bold">Confirm Delete</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="fs-5">Are you sure you want to delete this user?</p>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-light rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+        <button id="confirmDeleteUserBtn" class="btn btn-danger rounded-pill fw-bold">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Bulk Confirm Modal -->
+<div class="modal fade" id="bulkConfirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-white border border-secondary rounded-4" style="background-color: black">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="bulkConfirmTitle" style="color: red; font-weight: bold">Confirm</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="fs-5" id="bulkConfirmMessage">Are you sure you want to do this?</p>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-light rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+        <button id="bulkConfirmBtn" class="btn btn-danger rounded-pill fw-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+  {% include 'includes/footer.html' %}
+</body>
+</html>

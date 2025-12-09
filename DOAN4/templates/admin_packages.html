@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Packages Management</title>
+
+  <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="admin-page">
+  <!-- Navbar -->
+  <div class="top-nav d-flex justify-content-between align-items-center">
+
+      <!-- Bên trái: Nút ☰ + Tiêu đề -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Nút ☰ -->
+        <button id="sidebarOpenBtn" class="btn btn-outline-light border-0 px-2">
+          <i class="fas fa-bars fs-4"></i>
+        </button>
+
+        <!-- Tiêu đề -->
+        <div class="netflix-logo fw-bold" data-i18n="movie_system">MOVIE SYSTEM</div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button id="languageToggle" class="btn btn-outline-light rounded-pill dropdown-toggle bg-transparent border-white fw-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            🌐 English
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item lang-option" data-lang="en">English</a></li>
+            <li><a class="dropdown-item lang-option" data-lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </div>
+
+        {% if session.get("username") %}
+
+
+          <!-- Nút Đăng xuất -->
+          <form id="logoutForm" action="/logout" method="POST">
+            <button type="submit" class="btn btn-danger rounded-pill fw-bold" data-i18n="logout">Log Out</button>
+          </form>
+        {% else %}
+          <!-- Nút Đăng nhập -->
+          <a href="{{ url_for('login_page') }}" id="loginBtn" class="btn btn-light rounded-pill fw-bold" data-i18n="sign_in">Sign In</a>
+        {% endif %}
+
+      </div>
+    </div>
+
+  {% include 'includes/sidebar_admin.html' %}
+
+   <!-- Modal Logout -->
+  {% include 'includes/modal_logout.html' %}
+
+
+  <!-- Hero Section -->
+<div class="hero-box-admin text-center text-white bg-dark mx-auto py-5">
+  <div class="main-content container">
+    <h1 class="fw-bold display-4">📦 Packages Management</h1>
+    <p class="mb-4">Manage packages and system settings.</p>
+
+  </div>
+</div>
+
+
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="text-white mb-0">Package Management</h3>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-danger py-2 fw-bold rounded-pill" data-bs-toggle="modal" data-bs-target="#addPackageModal">
+        <i class="bi bi-plus-lg me-1"></i> Add
+      </button>
+    </div>
+  </div>
+
+    <table class="table table-dark text-center table-hover mt-4 rounded-4 overflow-hidden">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price (VNĐ)</th>
+          <th>Resolution</th>
+          <th>Quality</th>
+          <th>Status</th>
+          <th>Users</th>
+          <th>Available</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pkg in packages %}
+        <tr class="{% if pkg.status == 'discontinued' %}table-secondary{% elif pkg.status == 'inactive' %}table-warning{% endif %}">
+          <td>{{ pkg.package_id }}</td>
+          <td class="text-start">
+            <div class="d-flex align-items-center">
+              {% if pkg.status == 'discontinued' %}
+                <span class="badge bg-danger me-2">DISCONTINUED</span>
+              {% endif %}
+              {{ pkg.name }}
+            </div>
+            {% if pkg.status == 'discontinued' %}
+              <div class="text-muted small mt-1">
+                <i class="bi bi-info-circle"></i> Hidden from new users
+              </div>
+            {% endif %}
+          </td>
+          <td>
+            <span class="fw-bold">{{ "{:,.0f}".format(pkg.price) }}</span>
+            <div class="small text-muted">/month</div>
+          </td>
+          <td>{{ pkg.resolution or 'N/A' }}</td>
+          <td>{{ pkg.quality or 'N/A' }}</td>
+          <td>
+            {% if pkg.status == 'active' %}
+              <span class="badge bg-success">Active</span>
+            {% elif pkg.status == 'inactive' %}
+              <span class="badge bg-secondary">Inactive</span>
+            {% elif pkg.status == 'discontinued' %}
+              <span class="badge bg-danger">Discontinued</span>
+            {% else %}
+              <span class="badge bg-dark">{{ pkg.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex flex-column align-items-center">
+              <span class="fw-bold {% if pkg.active_users_count > 0 %}text-white{% else %}text-white{% endif %}">
+                {{ pkg.active_users_count or 0 }}
+              </span>
+            </div>
+          </td>
+          <td>
+            {% if pkg.available_for_new_users %}
+              <span class="badge bg-success">Yes</span>
+            {% else %}
+              <span class="badge bg-danger">No</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-warning" onclick='openEditPackageModal({{ pkg|tojson }})'>
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              {% if pkg.status == 'discontinued' %}
+                <button class="btn btn-sm btn-success" onclick='reactivatePackage({{ pkg.package_id }}, "{{ pkg.name|replace('"', '\\"') }}")'>
+                  <i class="bi bi-arrow-clockwise"></i>
+                </button>
+              {% else %}
+                <button class="btn btn-sm btn-danger" onclick='openDeletePackageModal({{ pkg.package_id }}, "{{ pkg.name|replace('"', '\\"') }}")'>
+                  <i class="bi bi-trash"></i>
+                </button>
+              {% endif %}
+
+              <!-- Quick Info Button -->
+              <button class="btn btn-sm btn-info" onclick='showPackageInfo({{ pkg|tojson }})'>
+                <i class="bi bi-info-circle"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="text-muted text-center py-4">
+            <i class="bi bi-box-seam display-6 d-block mb-2"></i>
+            No packages available
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+<!-- Package Info Modal - Netflix Style -->
+<div class="modal fade" id="packageInfoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-white" style="background-color: #0c0c0c; border: 1px solid #222;">
+      <div class="modal-header border-0 pb-3">
+        <h5 class="modal-title fw-bold" style="color: #e50914;">
+          Package Details
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" style="background-color: #141414;">
+
+        <!-- Basic Info -->
+        <div class="mb-4 p-3" style="background-color: #0c0c0c;">
+          <div class="text-center mb-3">
+            <h6 class="text-white mb-1" id="infoName" style="color: #e50914; font-size: 1.2rem;"></h6>
+            <p class="text-secondary small">ID: <span id="infoPackageId" class="text-white fw-bold"></span></p>
+          </div>
+          <div class="row text-center">
+            <div class="col-4 border-end border-secondary">
+              <p class="mb-1 text-secondary small">Price</p>
+              <p class="fw-bold text-white" id="infoPrice"></p>
+            </div>
+            <div class="col-4 border-end border-secondary">
+              <p class="mb-1 text-secondary small">Status</p>
+              <p id="infoStatus"><span class="badge fw-normal" style="background-color: #333; color: white;"></span></p>
+            </div>
+            <div class="col-4">
+              <p class="mb-1 text-secondary small">Available</p>
+              <p id="infoAvailable"><span class="badge fw-normal" style="background-color: #333; color: white;"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage Stats -->
+        <div class="mb-4 p-3" style="background-color: #0c0c0c;">
+          <h6 class="text-white mb-3 border-bottom pb-2" style="border-color: #333 !important;">Usage Statistics</h6>
+          <div class="row text-center">
+            <div class="col-6">
+              <p class="mb-2 text-white fw-bold fs-4" id="infoUserCount">0</p>
+              <p class="text-secondary small">Active Users</p>
+            </div>
+            <div class="col-6">
+              <p class="mb-2 text-white fw-bold fs-4" id="infoTransactions">0</p>
+              <p class="text-secondary small">Total Transactions</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package Features -->
+        <div class="mb-4 p-3" style="background-color: #0c0c0c;">
+          <h6 class="text-white mb-3 border-bottom pb-2" style="border-color: #333 !important;">Package Features</h6>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <p class="text-secondary small mb-1">Resolution</p>
+                <p class="text-white fw-bold" id="infoResolution">-</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-secondary small mb-1">Quality</p>
+                <p class="text-white fw-bold" id="infoQuality">-</p>
+              </div>
+              <div>
+                <p class="text-secondary small mb-1">Screens</p>
+                <p class="text-white fw-bold" id="infoScreens">-</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <p class="text-secondary small mb-1">Downloads</p>
+                <p class="text-white fw-bold" id="infoDownloads">-</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-secondary small mb-1">Duration</p>
+                <p class="text-white fw-bold" id="infoDuration">- <span class="text-secondary">days</span></p>
+              </div>
+              <div>
+                <p class="text-secondary small mb-1">Devices Supported</p>
+                <p class="text-white fw-bold" id="infoDevices">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer border-0 pt-0" style="background-color: #0c0c0c;">
+        <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal" style="border-color: #555; color: white;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- ADD PACKAGE MODAL -->
+<div class="modal fade" id="addPackageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content text-white" style="background-color:black">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger fw-bold">Add New Package</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addPackageForm">
+          <div class="row g-3">
+            <div class="col-md-6"><input type="text" name="name" class="form-control" placeholder="Name" required></div>
+            <div class="col-md-6"><input type="number" name="price" class="form-control" placeholder="Price (VNĐ)" required></div>
+            <div class="col-md-6"><input type="text" name="resolution" class="form-control" placeholder="Resolution"></div>
+            <div class="col-md-6"><input type="text" name="quality" class="form-control" placeholder="Quality"></div>
+            <div class="col-md-6"><input type="text" name="devices_supported" class="form-control" placeholder="Devices Supported"></div>
+            <div class="col-md-6"><input type="text" name="screens" class="form-control" placeholder="Screens"></div>
+            <div class="col-md-6"><input type="text" name="downloads" class="form-control" placeholder="Downloads"></div>
+            <div class="col-md-6"><input type="number" name="duration_days" class="form-control" placeholder="Duration (days)"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-light rounded-pill" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger rounded-pill fw-bold" onclick="submitNewPackage()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- EDIT PACKAGE MODAL -->
+    <div class="modal fade" id="editPackageModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content text-white" style="background-color:black">
+          <div class="modal-header">
+            <h5 class="modal-title text-danger fw-bold">Edit Package</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editPackageForm">
+              <input type="hidden" name="package_id" id="editPackageId">
+              <div class="row g-3">
+                <div class="col-md-6"><input type="text" name="name" id="editPackageName" class="form-control" placeholder="Name"></div>
+                <div class="col-md-6"><input type="number" name="price" id="editPackagePrice" class="form-control" placeholder="Price (VNĐ)"></div>
+                <div class="col-md-6"><input type="text" name="resolution" id="editPackageResolution" class="form-control" placeholder="Resolution"></div>
+                <div class="col-md-6"><input type="text" name="quality" id="editPackageQuality" class="form-control" placeholder="Quality"></div>
+                <div class="col-md-6"><input type="text" name="devices_supported" id="editPackageDevices" class="form-control" placeholder="Devices Supported"></div>
+                <div class="col-md-6"><input type="text" name="screens" id="editPackageScreens" class="form-control" placeholder="Screens"></div>
+                <div class="col-md-6"><input type="text" name="downloads" id="editPackageDownloads" class="form-control" placeholder="Downloads"></div>
+                <div class="col-md-6"><input type="number" name="duration_days" id="editPackageDuration" class="form-control" placeholder="Duration (days)"></div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-light rounded-pill" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-danger rounded-pill fw-bold" onclick="savePackageChanges()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- DELETE PACKAGE MODAL - CLEAN NETFLIX STYLE -->
+<div class="modal fade" id="deletePackageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content text-white" style="background-color: #0c0c0c; border: 1px solid #222;">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" style="color: #e50914;">
+          Manage Subscription Plan
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <!-- Package Info Section -->
+        <div class="mb-4 p-3" style="background-color: #141414;">
+          <div class="text-center mb-3">
+            <h6 class="text-white mb-1">Package Details</h6>
+            <span id="deletePackageName" class="fw-bold fs-5" style="color: #e50914;"></span>
+          </div>
+          <div class="row text-center">
+            <div class="col-md-4 border-end border-secondary">
+              <p class="mb-1 text-light small">ID</p>
+              <p class="fw-bold text-white" id="deletePackageId">-</p>
+            </div>
+            <div class="col-md-4 border-end border-secondary">
+              <p class="mb-1 text-light small">Status</p>
+              <p><span id="deletePackageStatus" class="badge fw-normal" style="background-color: #333; color: white;">Loading</span></p>
+            </div>
+            <div class="col-md-4">
+              <p class="mb-1 text-light small">Active Users</p>
+              <p class="fw-bold text-white" id="deleteUserCount">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Options -->
+        <div class="mb-4">
+          <h6 class="text-white mb-3 border-bottom pb-2" style="border-color: #333 !important;">Select Action</h6>
+
+          <!-- Option 1: Discontinue -->
+          <div class="mb-3 p-3 option-card" style="background-color: #141414; border-left: 3px solid #e50914;">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="deleteOption" id="optionDiscontinue" value="discontinue" checked>
+              <label class="form-check-label text-white w-100" for="optionDiscontinue">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong class="d-block">Discontinue Plan</strong>
+                    <small class="text-secondary d-block mt-1">
+                      Current subscribers keep access • Hidden from new users
+                    </small>
+                  </div>
+                  <span class="badge" style="background-color: #e50914;">Recommended</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Option 2: Migrate Users -->
+          <div class="mb-3 p-3 option-card" style="background-color: #141414; border-left: 3px solid #0071eb;">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="deleteOption" id="optionMigrate" value="migrate">
+              <label class="form-check-label text-white w-100" for="optionMigrate">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong class="d-block">Migrate Users</strong>
+                    <small class="text-secondary d-block mt-1">
+                      Transfer all users to another plan
+                    </small>
+                  </div>
+                  <span class="badge" style="background-color: #0071eb;">Migration</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Migration Options -->
+            <div id="migrationOptions" class="mt-3" style="display: none;">
+              <select class="form-select text-white" id="replacementPackage" style="background-color: #333; border: 1px solid #555;">
+                <option value="">Select replacement plan</option>
+              </select>
+              <div class="text-secondary small mt-2">
+                Users will keep their current billing cycle
+              </div>
+            </div>
+          </div>
+
+          <!-- Option 3: Force Delete -->
+          <div class="p-3 option-card" style="background-color: #141414; border-left: 3px solid #8b0000;">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="deleteOption" id="optionForceDelete" value="force_delete">
+              <label class="form-check-label text-white w-100" for="optionForceDelete">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong class="d-block">Permanent Deletion</strong>
+                    <small class="text-secondary d-block mt-1">
+                      Only when no active users • All data permanently removed
+                    </small>
+                  </div>
+                  <span class="badge" style="background-color: #8b0000;">Advanced</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warning Message -->
+        <div class="p-3" style="background-color: #141414;">
+          <p class="text-white mb-2 fw-bold">⚠️ Important Notice</p>
+          <p class="text-secondary mb-0 small">
+            This action affects user experience. Ensure users are notified about plan changes.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal" style="border-color: #555; color: white;">
+          Cancel
+        </button>
+        <button class="btn px-4 fw-bold" id="confirmDeletePackageBtn" style="background-color: #e50914; color: white; border: none;">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Result Modal -->
+<div class="modal fade" id="packageResultModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center" style="background-color: #0c0c0c; border: 1px solid #222;">
+      <div class="modal-body p-5">
+        <div class="mb-4">
+          <div class="result-icon" id="resultIcon" style="width: 60px; height: 60px; margin: 0 auto; background-color: #46d369; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <span style="color: white; font-size: 28px;">✓</span>
+          </div>
+        </div>
+        <h4 class="mb-3 fw-bold text-white" id="resultTitle">Success</h4>
+        <p class="mb-4 text-light" id="resultMessage"></p>
+        <button class="btn px-4 fw-bold" data-bs-dismiss="modal" onclick="location.reload()" style="background-color: #e50914; color: white; border: none;">
+          Reload Page
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+ </div>
+
+
+<script>
+    function submitNewPackage() {
+      const formData = new FormData(document.getElementById("addPackageForm"));
+      fetch("/admin/api/add_package", { method: "POST", body: formData })
+        .then(r => r.json()).then(d => location.reload());
+    }
+
+    function openEditPackageModal(pkg) {
+      document.getElementById("editPackageId").value = pkg.package_id;
+      document.getElementById("editPackageName").value = pkg.name;
+      document.getElementById("editPackagePrice").value = pkg.price;
+      document.getElementById("editPackageResolution").value = pkg.resolution;
+      document.getElementById("editPackageQuality").value = pkg.quality;
+      document.getElementById("editPackageDevices").value = pkg.devices_supported;
+      document.getElementById("editPackageScreens").value = pkg.screens;
+      document.getElementById("editPackageDownloads").value = pkg.downloads;
+      document.getElementById("editPackageDuration").value = pkg.duration_days;
+      new bootstrap.Modal(document.getElementById("editPackageModal")).show();
+    }
+
+    function savePackageChanges() {
+      const id = document.getElementById("editPackageId").value;
+      const formData = new FormData(document.getElementById("editPackageForm"));
+      fetch(`/admin/api/edit_package/${id}`, { method: "POST", body: formData })
+        .then(r => r.json()).then(d => location.reload());
+    }
+
+
+
+    let currentPackageId = null;
+    let currentPackageName = '';
+    let currentUserCount = 0;
+
+    // Mở modal xóa gói
+    function openDeletePackageModal(id, name) {
+    currentPackageId = id;
+    currentPackageName = name;
+
+    // Đặt lại form
+    const optionDiscontinue = document.getElementById('optionDiscontinue');
+    const migrationOptions = document.getElementById('migrationOptions');
+    const replacementPackage = document.getElementById('replacementPackage');
+
+    if (optionDiscontinue) optionDiscontinue.checked = true;
+    if (migrationOptions) migrationOptions.style.display = 'none';
+    if (replacementPackage) replacementPackage.innerHTML = '<option value="">Select replacement plan</option>';
+
+    // Hiển thị thông tin gói
+    const packageNameEl = document.getElementById('deletePackageName');
+    const packageIdEl = document.getElementById('deletePackageId');
+
+    if (packageNameEl) packageNameEl.textContent = name;
+    if (packageIdEl) packageIdEl.textContent = id;
+
+    // Tải thông tin chi tiết gói
+    fetch(`/admin/api/check_package_status/${id}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.error) {
+                alert('Unable to load package information');
+                return;
+            }
+
+            // Cập nhật thông tin
+            const statusEl = document.getElementById('deletePackageStatus');
+            const userCountEl = document.getElementById('deleteUserCount');
+            const forceDeleteOption = document.getElementById('optionForceDelete');
+
+            if (statusEl) {
+                let statusText = '';
+                let statusClass = '';
+
+                if (data.status === 'active') {
+                    statusText = 'Active';
+                    statusClass = 'status-active';
+                } else if (data.status === 'inactive') {
+                    statusText = 'Inactive';
+                    statusClass = 'status-inactive';
+                } else {
+                    statusText = 'Discontinued';
+                    statusClass = 'status-discontinued';
+                }
+
+                statusEl.textContent = statusText;
+                statusEl.className = `badge fw-normal ${statusClass}`;
+            }
+
+            if (userCountEl) userCountEl.textContent = data.user_count;
+
+            // Disable force delete nếu có người dùng
+            if (forceDeleteOption) {
+                forceDeleteOption.disabled = data.user_count > 0;
+            }
+
+            // Hiển thị modal
+            const modal = new bootstrap.Modal(document.getElementById('deletePackageModal'));
+            modal.show();
+        })
+        .catch(err => {
+            console.error('Error loading package info:', err);
+            alert('Error loading package information');
+        });
+}
+
+    function updatePackageStatusBadge(status) {
+      const badge = document.getElementById('deletePackageStatus');
+      switch(status) {
+        case 'active':
+          badge.style.backgroundColor = '#46d369';
+          badge.textContent = 'Active';
+          break;
+        case 'inactive':
+          badge.style.backgroundColor = '#777';
+          badge.textContent = 'Inactive';
+          break;
+        case 'discontinued':
+          badge.style.backgroundColor = '#e50914';
+          badge.textContent = 'Discontinued';
+          break;
+        default:
+          badge.style.backgroundColor = '#777';
+          badge.textContent = status;
+      }
+    }
+
+    // Load danh sách gói thay thế
+    function loadReplacementPackages() {
+        const select = document.getElementById('replacementPackage');
+        if (!select) return;
+
+        select.innerHTML = '<option value="">Loading...</option>';
+
+        fetch('/admin/api/get_replacement_packages')
+            .then(res => res.json())
+            .then(packages => {
+                select.innerHTML = '<option value="">Select replacement plan</option>';
+
+                packages.forEach(pkg => {
+                    if (pkg.package_id != currentPackageId) {
+                        const option = document.createElement('option');
+                        option.value = pkg.package_id;
+                        option.textContent = `${pkg.name} - $${pkg.price}/month`;
+                        select.appendChild(option);
+                    }
+                });
+
+                if (packages.length === 0) {
+                    select.innerHTML = '<option value="">No replacement plans available</option>';
+                }
+            })
+            .catch(err => {
+                console.error('Error loading replacement packages:', err);
+                select.innerHTML = '<option value="">Error loading plans</option>';
+            });
+    }
+
+    // Xử lý khi chọn option migrate
+    document.getElementById('optionMigrate')?.addEventListener('change', function() {
+        const migrationOptions = document.getElementById('migrationOptions');
+        if (this.checked) {
+            migrationOptions.style.display = 'block';
+            loadReplacementPackages();
+        } else {
+            migrationOptions.style.display = 'none';
+        }
+    });
+
+    // Xác nhận xử lý gói
+    document.getElementById('confirmDeletePackageBtn').addEventListener('click', function() {
+        if (!currentPackageId) return;
+
+        const btn = this;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang xử lý...';
+        btn.disabled = true;
+
+        // Lấy option được chọn
+        const selectedOption = document.querySelector('input[name="deleteOption"]:checked');
+        const action = selectedOption ? selectedOption.value : 'discontinue';
+
+        // Chuẩn bị data
+        const requestData = { action: action };
+
+        // Nếu là migrate, thêm replacement package id
+        if (action === 'migrate') {
+            const replacementId = document.getElementById('replacementPackage').value;
+            if (!replacementId) {
+                alert('Vui lòng chọn gói thay thế!');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+            }
+            requestData.replacement_package_id = replacementId;
+        }
+
+        // Gửi request
+        fetch(`/admin/api/delete_package/${currentPackageId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(requestData)
+        })
+        .then(res => res.json())
+        .then(data => {
+            // Đóng modal xóa
+            const deleteModal = bootstrap.Modal.getInstance(document.getElementById('deletePackageModal'));
+            deleteModal.hide();
+
+            if (data.success) {
+                // Hiển thị modal kết quả
+                showPackageResultModal(data);
+            } else {
+                alert('❌ ' + data.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        })
+        .catch(err => {
+            console.error('Lỗi xử lý:', err);
+            alert('❌ Lỗi kết nối máy chủ');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        });
+    });
+
+    // Trong showPackageResultModal, cập nhật màu sắc
+   function showPackageResultModal(data) {
+        const resultIcon = document.getElementById('resultIcon');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultMessage = document.getElementById('resultMessage');
+
+        if (!resultIcon || !resultTitle || !resultMessage) return;
+
+        // Cập nhật icon và màu sắc
+        const iconDiv = resultIcon.querySelector('span');
+        if (data.type === 'hard_delete') {
+            resultIcon.style.backgroundColor = '#e50914';
+            if (iconDiv) iconDiv.textContent = '×';
+            resultTitle.textContent = 'Deleted';
+        } else if (data.type === 'migrate') {
+            resultIcon.style.backgroundColor = '#0071eb';
+            if (iconDiv) iconDiv.textContent = '↔';
+            resultTitle.textContent = 'Migrated';
+        } else {
+            resultIcon.style.backgroundColor = '#e87c03';
+            if (iconDiv) iconDiv.textContent = '!';
+            resultTitle.textContent = 'Discontinued';
+        }
+
+        resultMessage.textContent = data.message;
+
+        // Hiển thị modal
+        const modal = new bootstrap.Modal(document.getElementById('packageResultModal'));
+        modal.show();
+
+        // Tự động reload sau 3 giây
+        setTimeout(() => {
+            location.reload();
+        }, 3000);
+   }
+
+    // Kích hoạt lại gói đã ngừng
+    function reactivatePackage(id, name) {
+        if (!confirm(`Bạn muốn kích hoạt lại gói "${name}"?\n\nGói này sẽ hiển thị cho người dùng mới đăng ký.`)) {
+            return;
+        }
+
+        fetch(`/admin/api/reactivate_package/${id}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                location.reload();
+            } else {
+                alert('❌ ' + data.message);
+            }
+        })
+        .catch(err => {
+            console.error('Lỗi:', err);
+            alert('❌ Lỗi kết nối');
+        });
+    }
+
+    // Hiển thị thông tin chi tiết gói
+    function showPackageInfo(pkg) {
+      const modal = document.getElementById('packageInfoModal');
+
+      // Cập nhật thông tin
+      document.getElementById('infoPackageId').textContent = pkg.package_id || '-';
+      document.getElementById('infoName').textContent = pkg.name || '-';
+
+      // Format giá tiền
+      const price = pkg.price ? `${pkg.price.toLocaleString()} VNĐ/month` : 'N/A';
+      document.getElementById('infoPrice').textContent = price;
+
+      // Thông tin cơ bản
+      document.getElementById('infoResolution').textContent = pkg.resolution || '-';
+      document.getElementById('infoQuality').textContent = pkg.quality || '-';
+      document.getElementById('infoScreens').textContent = pkg.screens || '-';
+      document.getElementById('infoDownloads').textContent = pkg.downloads || '-';
+      document.getElementById('infoDevices').textContent = pkg.devices_supported || '-';
+      document.getElementById('infoDuration').textContent = pkg.duration_days || '-';
+
+      // Usage statistics
+      document.getElementById('infoUserCount').textContent = pkg.active_users_count || 0;
+      document.getElementById('infoTransactions').textContent = pkg.total_transactions || 0;
+
+      // Status badge với màu Netflix
+      const statusEl = document.getElementById('infoStatus').querySelector('.badge');
+      if (pkg.status === 'active') {
+        statusEl.textContent = 'Active';
+        statusEl.style.backgroundColor = '#46d369';
+        statusEl.style.color = 'white';
+      } else if (pkg.status === 'inactive') {
+        statusEl.textContent = 'Inactive';
+        statusEl.style.backgroundColor = '#777';
+        statusEl.style.color = 'white';
+      } else if (pkg.status === 'discontinued') {
+        statusEl.textContent = 'Discontinued';
+        statusEl.style.backgroundColor = '#e50914';
+        statusEl.style.color = 'white';
+      } else {
+        statusEl.textContent = pkg.status || 'unknown';
+        statusEl.style.backgroundColor = '#333';
+        statusEl.style.color = 'white';
+      }
+
+      // Available badge
+      const availableEl = document.getElementById('infoAvailable').querySelector('.badge');
+      if (pkg.available_for_new_users) {
+        availableEl.textContent = 'Yes';
+        availableEl.style.backgroundColor = '#46d369';
+        availableEl.style.color = 'white';
+      } else {
+        availableEl.textContent = 'No';
+        availableEl.style.backgroundColor = '#e50914';
+        availableEl.style.color = 'white';
+      }
+
+      // Hiển thị modal
+      new bootstrap.Modal(modal).show();
+    }
+
+    // Hàm reactivate package
+    function reactivatePackage(id, name) {
+      if (!confirm(`Kích hoạt lại gói "${name}"?\n\nGói sẽ hiển thị cho người dùng mới.`)) {
+        return;
+      }
+
+      // Hiển thị loading
+      const btn = event.target.closest('button');
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+      btn.disabled = true;
+
+      fetch(`/admin/api/reactivate_package/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          // Hiển thị thông báo thành công
+          showSuccessToast(data.message);
+          // Reload sau 1.5 giây
+          setTimeout(() => location.reload(), 1500);
+        } else {
+          showErrorToast(data.message);
+          btn.innerHTML = originalHtml;
+          btn.disabled = false;
+        }
+      })
+      .catch(err => {
+        console.error('Lỗi:', err);
+        showErrorToast('Lỗi kết nối máy chủ');
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+      });
+    }
+
+    // Toast functions
+    function showSuccessToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast bg-success text-white';
+      toast.innerHTML = `
+        <div class="toast-body d-flex align-items-center">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <span>${message}</span>
+          <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast"></button>
+        </div>
+      `;
+
+      document.body.appendChild(toast);
+      const bsToast = new bootstrap.Toast(toast);
+      bsToast.show();
+
+      toast.addEventListener('hidden.bs.toast', () => toast.remove());
+    }
+
+    function showErrorToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast bg-danger text-white';
+      toast.innerHTML = `
+        <div class="toast-body d-flex align-items-center">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          <span>${message}</span>
+          <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast"></button>
+        </div>
+      `;
+
+      document.body.appendChild(toast);
+      const bsToast = new bootstrap.Toast(toast);
+      bsToast.show();
+
+      toast.addEventListener('hidden.bs.toast', () => toast.remove());
+    }
+
+</script>
+
+
+
+
+  <!-- Footer -->
+  {% include 'includes/footer.html' %}
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="static/style.css">
+
+
+    <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+</head>
+<body>
+
+    <div class="login-section" id="login-section" style="display: none;">
+        <button id="login-toggle">Login</button>
+
+        <form id="loginForm" class="hidden">
+            <input type="text" id="username" name="username" required placeholder="Username">
+            <input type="password" id="password" name="password" required placeholder="Password">
+        </form>
+    </div>
+
+
+
+
+    <!-- Phần hiển thị gợi ý phim -->
+     <div class="containers">
+
+        <div>
+            <h1>Movie Recommendation System</h1>
+
+               <div>
+                     <form class="search-section" id="searchForm">
+                        <input type="text" id="search-input" name="movie" required placeholder="Search for a movie, overview...">
+                        <button type="submit">🔍 SEARCH</button>
+                    </form>
+
+                    <div id="search-results" ></div>
+               </div>
+
+                <form id="genreForm">
+                    <select id="genreSelect">
+                        <option value="" id="placeholderOption">DIRECTORY</option>
+                        <option value="Action">Action</option>
+                        <option value="Animation">Animation</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Crime">Crime</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Documentary">Documentary</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Thriller">Thriller</option>
+                        <option value="Music">Music</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="War">War</option>
+                        <option value="">......</option>
+                    </select>
+                </form>
+
+
+
+
+
+            <h2>🔥 Top Rated Movies</h2>
+        </div>
+
+        <div class="carousel-container">
+            <button class="carousel-btn left" onclick="moveCarousel(-1)">❮</button>
+            <div class="carousel">
+                <div id="topRatedMovies" class="carousel-inner"></div>
+            </div>
+            <button class="carousel-btn right" onclick="moveCarousel(1)">❯</button>
+        </div>
+
+    </div>
+
+     <form id="ratingForm">
+        <h2>🎬 You can review the movie here:</h2>
+        <input type="text" id="movie_title" placeholder="Enter the title of movie" required>
+        <input type="number" id="rating" min="0.5" max="5" step="0.5" placeholder="Enter the rating point" required>
+        <textarea id="comment" rows="3" placeholder="Comment.."></textarea>
+        <button type="submit">⭐ Rating</button>
+    </form>
+
+     <div id="recommendations" class="movie-list" style="display: none;">
+        <div>
+            <h2>📌 Suggestions for you:</h2>
+            <div class="movie-container"></div>
+        </div>
+    </div>
+
+
+
+     <div class="container">
+         <div>
+             <h2>🎬 Moves have recently reviewed</h2>
+             <div class="reviewsContainer" id="reviewsContainer"></div>
+         </div>
+
+    </div>
+
+
+      <!-- Popup hiển thị thông tin phim -->
+    <div id="movie-detail-modal" class="modal hidden" >
+        <div  class="modal-content">
+            <span class="close-btn" onclick="closeMovieDetail()">&times;</span>
+            <h2 id="movie-title"></h2>
+            <p><strong>Genres:</strong> <span id="movie-genres"></span></p>
+            <p><strong>Overview:</strong> <span id="movie-description"></span></p>
+        </div>
+    </div>
+
+    <div id="movie-detail-rating-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeMovieDetailWithRating()">&times;</span>
+            <h2 id="movie-title-rating"></h2>
+            <p><strong>Genres:</strong> <span id="movie-genres-rating"></span></p>
+            <p><strong>Overview:</strong> <span id="movie-description-rating"></span></p>
+            <div id="rating-form-container"></div>
+        </div>
+    </div>
+
+
+
+         <!-- Nút Đăng xuất -->
+    <form id="logout-form">
+        <button type="submit" id="logout-button">Logout</button>
+    </form>
+
+
+
+</body>
+</html>

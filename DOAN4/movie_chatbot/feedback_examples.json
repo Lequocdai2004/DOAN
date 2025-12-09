@@ -1,0 +1,111 @@
+{
+  "I want to watch love movies": {
+    "intent": "ask_movie_by_genre",
+    "genre": "romance",
+    "timestamp": "2025-12-07T10:57:13.853408",
+    "added_to_nlu": false
+  },
+  "\"I want to watch funny movies\"": {
+    "intent": "ask_movie_by_genre",
+    "genre": "comedy",
+    "timestamp": "2025-12-07T14:42:19.317701",
+    "added_to_nlu": false
+  },
+  "i want to watch funny movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T15:01:17.393585",
+    "added_to_nlu": true,
+    "original_message": "I want to watch funny movies",
+    "genre": "comedy"
+  },
+  "looking for sci-fi movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:06:03.419939",
+    "added_to_nlu": false,
+    "original_message": "Looking for sci-fi movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "sci-fi"
+  },
+  "comedy movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:06:44.647578",
+    "added_to_nlu": false,
+    "original_message": "comedy movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "comedy"
+  },
+  "i want to watch some sad movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:09:48.596501",
+    "added_to_nlu": false,
+    "original_message": "I want to watch some sad movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "comedy"
+  },
+  "sad movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:16:13.531222",
+    "added_to_nlu": false,
+    "original_message": "sad movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "drama"
+  },
+  "i want to watch a sad drama film": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:16:37.643048",
+    "added_to_nlu": false,
+    "original_message": "I want to watch a sad drama film",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "drama"
+  },
+  "i want search funny films": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:29:34.128471",
+    "added_to_nlu": false,
+    "original_message": "I want search funny films",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "comedy"
+  },
+  "i want to find children movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:30:11.078647",
+    "added_to_nlu": false,
+    "original_message": "I want to find children movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "comedy"
+  },
+  "i want to find adult movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T16:31:09.467008",
+    "added_to_nlu": false,
+    "original_message": "I want to find adult movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "comedy"
+  },
+  "give me animation movies": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-07T17:55:38.703827",
+    "added_to_nlu": false,
+    "original_message": "give me animation movies",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "animation"
+  },
+  "show sad movies for me": {
+    "intent": "ask_movie_by_genre",
+    "timestamp": "2025-12-08T21:09:04.492672",
+    "added_to_nlu": false,
+    "original_message": "Show sad movies for me",
+    "has_results": true,
+    "via_fallback": false,
+    "genre": "drama"
+  }
+}

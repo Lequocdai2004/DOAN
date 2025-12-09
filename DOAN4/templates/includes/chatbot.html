@@ -1,0 +1,22 @@
+<!-- Icon Chat -->
+<div id="chatIcon" class="chat-icon" onclick="toggleChat()">
+  <i class="bi bi-chat-dots-fill"></i>
+</div>
+
+<!-- Chatbox -->
+<div id="chatbot" class="chatbot d-none">
+  <div class="chatbot-header">
+    💬 Chat với AI
+    <button type="button" class="btn-close btn-close-white float-end" onclick="toggleChat()"></button>
+  </div>
+
+  <div id="chatbot-messages" class="chatbot-messages"></div>
+
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Gửi</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+

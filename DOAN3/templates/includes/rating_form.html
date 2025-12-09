@@ -1,0 +1,14 @@
+ <div class="collapse mt-2" id="reviewFormCollapse">
+                <form id="modalRatingForm">
+                  <div class="mb-2">
+                    <label for="modalRating" class="form-label text-white-50 small">⭐ Rating (0.5 - 5.0)</label>
+                    <input type="number" step="0.5" min="0.5" max="5.0" class="form-control bg-dark text-white border-secondary" id="modalRating" required>
+                  </div>
+                  <div class="mb-2">
+                    <label for="modalComment" class="form-label text-white-50 small">📝 Your Comment</label>
+                    <input class="form-control bg-dark text-white border-secondary" id="modalComment" placeholder="Write your thoughts...">
+                  </div>
+                  <div id="modalRatingAlert" class="alert d-none py-2 px-3 small" role="alert"></div>
+                  <button type="submit" class="btn btn-danger btn-sm fw-bold rounded-pill px-4 mt-2">Submit Review</button>
+                </form>
+              </div>

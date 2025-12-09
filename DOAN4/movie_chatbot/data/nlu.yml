@@ -1,0 +1,182 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - hi there
+    - hello there
+    - greetings
+    - howdy
+    - what's up
+    - yo
+    - hi chatbot
+    - hello bot
+
+- intent: goodbye
+  examples: |
+    - goodbye
+    - bye
+    - see you
+    - see you later
+    - farewell
+    - take care
+    - I'm leaving
+    - catch you later
+    - until next time
+    - bye bye
+    - have a good day
+    - talk to you later
+    - I gotta go
+
+- intent: thank_you
+  examples: |
+    - thank you
+    - thanks
+    - thanks a lot
+    - thank you very much
+    - much appreciated
+    - thanks for your help
+    - thank you so much
+    - I appreciate it
+    - grateful
+    - thanks a bunch
+
+- intent: ask_movie_recommendation
+  examples: |
+    - recommend me a movie
+    - suggest some movies
+    - what movie should I watch
+    - I need movie recommendations
+    - can you suggest a good film
+    - what's a good movie to watch
+    - recommend films
+    - movie suggestions please
+    - I want to watch something good
+    - help me choose a movie
+    - what should I watch tonight
+    - any movie recommendations
+    - suggest me a film
+
+- intent: ask_movie_by_genre
+  examples: |
+    - [action](genre) movies
+    - [comedy](genre) films
+    - [romance](genre) movies
+    - [horror](genre) films
+    - [sci-fi](genre) movies
+    - [science fiction](genre) movies
+    - [animation](genre) films
+    - [adventure](genre) movies
+    - [drama](genre) films
+    - [thriller](genre) movies
+    - [fantasy](genre) films
+    - [mystery](genre) movies
+    - [crime](genre) films
+    - [documentary](genre) movies
+    - I want to watch [comedy](genre)
+    - show me [horror](genre) movies
+    - recommend [action](genre) films
+    - best [romance](genre) movies
+    - top [drama](genre) films
+
+
+- intent: ask_popular_movies
+  examples: |
+    - popular movies
+    - trending movies
+    - what movies are popular
+    - most watched movies
+    - hot movies right now
+    - what's trending in movies
+    - popular films
+    - top trending movies
+    - movies everyone is watching
+    - viral movies
+    - most popular films
+    - what's hot in cinema
+    - box office hits
+
+- intent: ask_new_movies
+  examples: |
+    - new movies
+    - latest movies
+    - recently released movies
+    - just released films
+    - new releases
+    - what's new in movies
+    - latest film releases
+    - newly released movies
+    - recent cinema releases
+    - brand new movies
+    - what just came out
+    - newest films
+
+- intent: search_movie
+  examples: |
+    - search for [Avengers](movie_name)
+    - find movie [Titanic](movie_name)
+    - information about [Iron Man](movie_name)
+    - details of [Harry Potter](movie_name)
+    - look up [Avatar](movie_name)
+    - [The Dark Knight](movie_name)
+    - [Inception](movie_name)
+    - [Pulp Fiction](movie_name)
+    - [Forrest Gump](movie_name)
+    - [The Godfather](movie_name)
+    - [Star Wars](movie_name)
+    - [The Matrix](movie_name)
+    - show me [Jurassic Park](movie_name)
+    - tell me about [Fight Club](movie_name)
+
+- intent: help
+  examples: |
+    - help
+    - I need help
+    - can you help me
+    - what can you do
+    - how does this work
+    - help menu
+    - show me options
+    - what are your features
+    - how to use you
+    - assistance needed
+    - support
+    - guide me
+
+- intent: bot_challenge
+  examples: |
+    - who are you
+    - are you a robot
+    - are you AI
+    - what are you
+    - who created you
+    - are you human
+    - are you a chatbot
+    - tell me about yourself
+    - what is your name
+    - who made you
+    - are you real
+    - are you a virtual assistant
+    - what kind of bot are you
+
+- intent: out_of_scope
+  examples: |
+    - what's the weather
+    - tell me a joke
+    - how old are you
+    - what time is it
+    - where are you from
+    - do you have friends
+    - can you sing
+    - what's your favorite color
+    - I'm hungry
+    - let's talk about sports
+    - political news
+    - stock market
+    - cooking recipes

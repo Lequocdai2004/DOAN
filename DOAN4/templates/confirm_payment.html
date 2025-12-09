@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review System</title>
+    <link rel="stylesheet" href="static/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='translate.js') }}" defer></script>
+
+    <style>
+    body {
+      background-color: #141414; /* nền tối kiểu Netflix */
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .otp-card {
+      background-color: #1f1f1f;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .otp-card h3 {
+      font-weight: bold;
+      color: #e50914; /* đỏ Netflix */
+    }
+    .form-control {
+      background-color: #333;
+      border: none;
+      color: #fff;
+    }
+    .form-control:focus {
+      background-color: #444;
+      color: #fff;
+      box-shadow: none;
+    }
+    .btn-netflix {
+      background-color: #e50914;
+      border: none;
+      font-weight: bold;
+    }
+    .btn-netflix:hover {
+      background-color: #f6121d;
+    }
+    .otp-icon {
+      font-size: 2.5rem;
+      color: #e50914;
+      margin-bottom: 15px;
+    }
+    #successModal .modal-content {
+      background-color: #000; /* nền đen */
+      color: #e50914;         /* chữ đỏ Netflix */
+      border-radius: 12px;
+    }
+
+  </style>
+</head>
+<body class="package">
+
+     <!-- Top Navbar -->
+    <div class="top-nav d-flex justify-content-between align-items-center">
+        <div data-i18n="movie_system" class="netflix-logo">MOVIE REVIEW SYSTEM</div>
+         <div class="d-flex align-items-center gap-2">
+           <div class="dropdown">
+              <button id="languageToggle" class="btn btn-outline-light rounded-pill dropdown-toggle bg-transparent border-white fw-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                🌐 English
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item lang-option" href="#" data-lang="en">English</a></li>
+                <li><a class="dropdown-item lang-option" href="#" data-lang="vi">Tiếng Việt</a></li>
+              </ul>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" id="backButton" class="back-icon">
+              <i class="bi bi-arrow-left"></i>
+    </a>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+      <div class="otp-card text-center">
+        <i class="bi bi-shield-lock otp-icon"></i>
+        <h3>Payment Verification</h3>
+        <p class="mt-2">
+          The OTP code has been sent to your email.<br>
+          Please enter the OTP to complete the payment.
+        </p>
+
+        <form id="otpForm" class="mt-4">
+          <!-- Hidden input -->
+          <input type="hidden" id="emailInput" value="{{ session['payment_email'] }}">
+          <input type="hidden" id="amountInput" value="{{ session['payment_amount'] }}">
+
+          <!-- OTP input -->
+          <div class="mb-3">
+            <input type="text" id="otpInput" placeholder="Enter OTP"
+                   class="form-control text-center py-3 fs-5" required>
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="btn btn-netflix w-100 py-2">Activate Account</button>
+        </form>
+
+        <!-- Message -->
+        <p id="otpMessage" class="mt-3"></p>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center bg-dark text-danger">
+          <div class="modal-body p-5">
+            <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+            <h4 class="mb-3 text-danger fw-bold fs-2">Activation Successful!</h4>
+            <p class="text-white">You will be redirected to the system shortly...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <!-- Gọi footer -->
+  {% include 'includes/footer.html' %}
+
+<script>
+document.getElementById('otpForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const otp = document.getElementById("otpInput").value.trim();
+  const email = document.getElementById("emailInput").value.trim();
+  const amount = document.getElementById("amountInput").value.trim();
+  const otpMessage = document.getElementById("otpMessage");
+
+  try {
+    const res = await fetch("/verify_payment_otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ otp, email, amount })
+    });
+
+    const result = await res.json();
+    if (result.success) {
+      // Hiện modal thay vì hiển thị message
+      const successModal = new bootstrap.Modal(document.getElementById("successModal"));
+      successModal.show();
+
+      // Sau vài giây tự động redirect
+      setTimeout(() => {
+        window.location.href = result.redirect; // ví dụ "/"
+      }, 2500);
+    } else {
+      otpMessage.textContent = result.message || "Mã OTP không đúng!";
+      otpMessage.classList.remove("text-success");
+      otpMessage.classList.add("text-danger");
+    }
+
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi khi xác nhận thanh toán!");
+  }
+});
+
+
+</script>
+
+
+</body>
+</html>

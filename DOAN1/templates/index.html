@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://singh-cp.github.io/netflix-landingpage/images/netflix-background-image.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            color:#3498db;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 10px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .recommendations {
+            margin-top: 20px;
+        }
+        .recommendation-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+            color: #fff;
+            transition: transform 0.2s;
+        }
+        .recommendation-item:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        #recommendations p {
+            font-size: 1.2em;
+            color: #3498db;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+         .movie-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .movie-card {
+            width: 200px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin-right: 10px;
+        }
+        .movie-image {
+            width: 100%;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .movie-title {
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+             color: #333;
+        }
+        .movie-genre {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .movie-description {
+            padding: 0 10px 10px 10px;
+            font-size: 14px;
+             color: #333;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('movie-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const movieTitle = document.getElementById('movie').value;
+
+                 const movieImagesDiv = document.querySelector('.movie-images');
+                if (movieImagesDiv) {
+                    movieImagesDiv.style.display = 'none';
+                }
+
+                fetch('/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        'query': movieTitle
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    displayRecommendations(data.recommendations);
+                })
+                .catch(error => {
+                    console.error('Error fetching recommendations:', error);
+                });
+            });
+
+            function displayRecommendations(recommendations) {
+                const recommendationsDiv = document.getElementById('recommendations');
+                recommendationsDiv.innerHTML = '';
+                if (recommendations.length === 0) {
+                    recommendationsDiv.innerHTML = '<p>No recommendations found.</p>';
+                    return;
+                }
+
+                const suggestionText = document.createElement('p');
+                suggestionText.textContent = 'Here are the top result movies for you:';
+                suggestionText.style.fontWeight = 'bold';
+                recommendationsDiv.appendChild(suggestionText);
+
+                recommendations.forEach(rec => {
+                    const item = document.createElement('div');
+                    item.className = 'recommendation-item';
+                    item.innerHTML = `
+                        <strong>${rec.title}</strong><br>
+                        <em>${rec.overview}</em><br>
+                        <span>Similarity Score: ${rec.similarity_score}</span>
+                    `;
+                    recommendationsDiv.appendChild(item);
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>MOVIE SEARCH SYSTEM</h1>
+        <form id="movie-form">
+            <label for="movie">Enter a movie title:</label>
+            <input type="text" id="movie" name="movie" required placeholder="E.g. Inception">
+            <button
+                    type="submit">SEARCH</button>
+        </form>
+        <div class="movie-images">
+            <div class="movie-card">
+                <img class="movie-image" src="https://image.tmdb.org/t/p/original/voln3hFAJwZUgcLdhvDmsjK6Lpq.jpg" alt="Toy Story">
+                <div class="movie-title">Toy Story (1995)</div>
+                <div class="movie-genre">Fantasy</div>
+
+            </div>
+            <div class="movie-card">
+                <img class="movie-image" src="https://i.pinimg.com/originals/1d/0a/51/1d0a51fe2ae66a7e8bcd73909754a54b.jpg" alt="Jumanji">
+                <div class="movie-title">Jumanji (1995)</div>
+                <div class="movie-genre">Fantasy</div>
+
+            </div>
+            <div class="movie-card">
+                <img class="movie-image" src="https://alchetron.com/cdn/Grumpier-Old-Men-images-3d44a10c-295e-4a31-88ff-44d4c5be9ac.jpg" alt="Grumpier Old Men">
+                <div class="movie-title">Grumpier Old Men (1995)</div>
+                <div class="movie-genre">Comedy</div>
+
+            </div>
+        </div>
+        <div class="recommendations" id="recommendations"></div>
+    </div>
+</body>
+</html>

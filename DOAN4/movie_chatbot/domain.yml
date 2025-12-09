@@ -1,0 +1,76 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thank_you
+  - ask_movie_recommendation
+  - ask_movie_by_genre
+  - ask_popular_movies
+  - ask_new_movies
+  - search_movie
+  - help
+  - bot_challenge
+  - out_of_scope
+  - nlu_fallback
+
+entities:
+  - genre
+  - movie_name
+
+slots:
+  genre:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: genre
+  movie_name:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: movie_name
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm your movie recommendation assistant. How can I help you today?"
+    - text: "Hi there! I can help you find great movies, recommend by genre, or search for specific films."
+    - text: "Welcome! I'm here to help you discover amazing movies. What would you like to watch?"
+
+  utter_goodbye:
+    - text: "Goodbye! Hope you find a great movie to watch."
+    - text: "See you later! Enjoy your movie time."
+    - text: "Farewell! Happy watching!"
+
+  utter_thank_you:
+    - text: "You're welcome! Happy to help."
+    - text: "Glad I could assist you!"
+    - text: "Anytime! Let me know if you need more recommendations."
+
+  utter_help:
+    - text: "I can help you with:\n• Movie recommendations\n• Finding movies by genre\n• Popular and trending movies\n• New releases\n• Detailed movie information\n• Movie searches by name\n\nJust tell me what you're looking for!"
+    - text: "Here's what I can do:\n• Suggest movies based on your interests\n• Find films by genre (action, comedy, horror, etc.)\n• Show popular and trending movies\n• Display new releases\n• Search for specific movies\n\nWhat would you like me to help you with?"
+
+  utter_default:
+    - text: "I'm sorry, I didn't understand that. Could you please rephrase or type 'help' to see what I can do?"
+    - text: "I'm not sure I follow. Try asking about movies, genres, or type 'help' for options."
+
+  utter_iamabot:
+    - text: "I'm an AI movie recommendation assistant designed to help you discover great films!"
+    - text: "I'm a virtual movie expert here to help you find the perfect film to watch!"
+    - text: "I'm your movie recommendation chatbot, created to make finding great movies easy and fun!"
+
+  utter_out_of_scope:
+    - text: "I'm specialized in movie recommendations. I can help you find great films, but I'm not able to answer questions about other topics."
+    - text: "I focus on helping with movie-related queries. Would you like me to recommend some films or help you find a specific movie?"
+
+actions:
+  - action_recommend_movies
+  - action_search_movie
+  - action_get_movies_by_genre
+  - action_get_popular_movies
+  - action_get_new_movies
+  - action_fallback_with_learning
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
